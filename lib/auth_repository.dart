@@ -25,6 +25,13 @@ class AuthRepository extends ChangeNotifier {
     );
   }
 
+  Future<void> login(String email, String password) async {
+    await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  }
+
   @override
   void dispose() {
     _subscription.cancel();

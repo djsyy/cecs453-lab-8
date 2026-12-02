@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'auth_repository.dart';
 import 'firebase_options.dart';
+import 'login_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,9 +39,7 @@ class AuthGate extends StatelessWidget {
       return Scaffold(body: Center(child: Text(auth.error!)));
     }
     if (auth.user == null) {
-      return const Scaffold(
-        body: Center(child: Text('Login screen coming soon.')),
-      );
+      return const LoginPage();
     }
     return const Scaffold(
       body: Center(child: Text('Home screen coming soon.')),
