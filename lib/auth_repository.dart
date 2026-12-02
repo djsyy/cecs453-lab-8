@@ -1,0 +1,33 @@
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+
+class AuthRepository extends ChangeNotifier {
+  late final StreamSubscription<User?> _subscription;
+  User? user;
+  bool loading = true;
+  String? error;
+
+  AuthRepository() {
+    _subscription = FirebaseAuth.instance.authStateChanges().listen(
+      (value) {
+        user = value;
+        loading = false;
+        error = null;
+        notifyListeners();
+      },
+      onError: (Object e) {
+        loading = false;
+        error = 'Unable to load authentication state. Please restart the app.';
+        notifyListeners();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+}
