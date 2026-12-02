@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'auth_repository.dart';
+import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -102,6 +103,19 @@ class _LoginPageState extends State<LoginPage> {
               ElevatedButton(
                 onPressed: isLoading ? null : login,
                 child: const Text('Login'),
+              ),
+              TextButton(
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RegisterPage(),
+                          ),
+                        );
+                      },
+                child: const Text('Create an account'),
               ),
               if (isLoading) const Center(child: CircularProgressIndicator()),
             ],
