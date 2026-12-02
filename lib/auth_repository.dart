@@ -41,6 +41,9 @@ class AuthRepository extends ChangeNotifier {
 
   Future<void> signOut() => FirebaseAuth.instance.signOut();
 
+  Future<void> resetPassword(String email) =>
+      FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+
   @override
   void dispose() {
     _subscription.cancel();

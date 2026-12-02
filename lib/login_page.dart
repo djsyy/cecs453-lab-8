@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'auth_repository.dart';
+import 'forgot_password_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -116,6 +117,19 @@ class _LoginPageState extends State<LoginPage> {
                         );
                       },
                 child: const Text('Create an account'),
+              ),
+              TextButton(
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ForgotPasswordPage(),
+                          ),
+                        );
+                      },
+                child: const Text('Forgot Password?'),
               ),
               if (isLoading) const Center(child: CircularProgressIndicator()),
             ],
