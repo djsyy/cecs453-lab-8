@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 
 import 'auth_repository.dart';
@@ -64,6 +65,40 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
+  Future<void> googleLogin() async {
+    if (isLoading) return;
+    setState(() {
+      isLoading = true;
+      errorMessage = null;
+    });
+    try {
+      await context.read<AuthRepository>().googleLogin();
+    } on GoogleSignInException catch (error) {
+      if (mounted) {
+        setState(
+          () => errorMessage = error.code == GoogleSignInExceptionCode.canceled
+              ? 'Google sign-in was canceled.'
+              : 'Google sign-in failed. Please try again.',
+        );
+      }
+    } on FirebaseAuthException catch (error) {
+      if (mounted) {
+        setState(
+          () => errorMessage =
+              error.message ?? 'Google sign-in failed. Please try again.',
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => errorMessage = 'Google sign-in failed. Please try again.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -104,6 +139,10 @@ class _LoginPageState extends State<LoginPage> {
               ElevatedButton(
                 onPressed: isLoading ? null : login,
                 child: const Text('Login'),
+              ),
+              ElevatedButton(
+                onPressed: isLoading ? null : googleLogin,
+                child: const Text('Sign in with Google'),
               ),
               TextButton(
                 onPressed: isLoading
