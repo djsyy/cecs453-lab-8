@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'auth_repository.dart';
 import 'firebase_options.dart';
+import 'home_page.dart';
 import 'login_page.dart';
 
 Future<void> main() async {
@@ -41,8 +42,6 @@ class AuthGate extends StatelessWidget {
     if (auth.user == null) {
       return const LoginPage();
     }
-    return const Scaffold(
-      body: Center(child: Text('Home screen coming soon.')),
-    );
+    return const HomePage();
   }
 }

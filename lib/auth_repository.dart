@@ -39,6 +39,8 @@ class AuthRepository extends ChangeNotifier {
     );
   }
 
+  Future<void> signOut() => FirebaseAuth.instance.signOut();
+
   @override
   void dispose() {
     _subscription.cancel();
